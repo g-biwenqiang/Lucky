@@ -2,17 +2,16 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 
 const myLucky = ref()
-// 5x5 grid = 25 cells
-const cols = 5
-const rows = 5
+const cols = 7
+const rows = 7
 
 // 立即计算视口尺寸
 const gridWidth = ref(typeof window !== 'undefined' ? `${window.innerWidth}px` : '800px')
 const gridHeight = ref(typeof window !== 'undefined' ? `${window.innerHeight}px` : '800px')
 
 const blocks = ref([
-    { padding: '5px', background: '#1c1c1e' },
-    { padding: '5px', background: '#2c2c2e' },
+    { padding: '10px', background: '#667eea' },
+    { padding: '5px', background: '#5a67d8' },
 ])
 
 const prizes = ref<any[]>([])
@@ -41,25 +40,27 @@ onMounted(() => {
 
     for (let x = 0; x < cols; x++) {
         for (let y = 0; y < rows; y++) {
-            // Skip center for button (2, 2)
-            if (x === 2 && y === 2) continue
+            if (x === 3 && y === 3) continue
 
             const name = getRandomName()
             prizesArr.push({
                 x, y,
                 borderRadius: '10px',
-                fonts: [{ text: name, top: '35%', fontSize: '14px', fontColor: '#fff', fontWeight: 'bold' }],
-                background: '#3a3a3c'
+                fonts: [{ text: name, top: '35%', fontSize: '16px', fontColor: '#fff', fontWeight: 'bold' }],
+                background: '#4299e1'
             })
         }
     }
     prizes.value = prizesArr
 
     buttons.value = [{
-        x: 2, y: 2,
-        background: 'linear-gradient(270deg, #FF4E50, #F9D423)',
+        x: 3, y: 3,
+        background: '#e53e3e',
         borderRadius: '10px',
-        fonts: [{ text: '开始', top: '35%', fontSize: '24px', fontWeight: '800', fontColor: '#fff' }]
+        fonts: [
+            { text: '立即', top: '25%', fontSize: '22px', fontWeight: '800', fontColor: '#fff' },
+            { text: '抽奖', top: '55%', fontSize: '22px', fontWeight: '800', fontColor: '#fff' }
+        ]
     }]
 })
 
@@ -69,32 +70,31 @@ onUnmounted(() => {
 
 const defaultConfig = ref({
     speed: 20,
+    gutter: 5,
 })
 
 const activeStyle = ref({
-    background: 'linear-gradient(270deg, #FE2C55, #fe2c55cc)',
-    fontColor: '#fff',
+    background: '#ffd54f',
+    fontColor: '#333',
 })
 
 const startCallback = () => {
     myLucky.value.play()
     setTimeout(() => {
-        // 24 prizes total
-        const index = Math.floor(Math.random() * 24)
+        const index = Math.floor(Math.random() * 48)
         myLucky.value.stop(index)
     }, 2500)
 }
 
-
 const endCallback = (prize: any) => {
     console.log(prize)
-    alert('恭喜获得: ' + prize.fonts[0].text)
+    alert('🎉 恭喜抽中: ' + prize.fonts[0].text)
 }
 </script>
 
 <template>
     <div class="douyin-container">
-        <LuckyGrid ref="myLucky" :width="gridWidth" :height="gridHeight" :rows="5" :cols="5" :blocks="blocks"
+        <LuckyGrid ref="myLucky" :width="gridWidth" :height="gridHeight" :rows="7" :cols="7" :blocks="blocks"
             :prizes="prizes" :buttons="buttons" :default-config="defaultConfig" :active-style="activeStyle"
             @start="startCallback" @end="endCallback" />
     </div>
@@ -105,7 +105,7 @@ const endCallback = (prize: any) => {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #000;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     width: 100vw;
     height: 100vh;
     margin: 0;
